@@ -1,0 +1,64 @@
+.nav {
+    display: flex;
+    gap: 0.5rem;
+    background: var(--bg-subtle);
+    border-radius: var(--radius-xl);
+    padding: 0.35rem;
+    border: 1px solid var(--border);
+}
+
+.tab {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius-lg);
+    border: 1px solid transparent;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    transition:
+        background var(--duration-fast) var(--ease-smooth),
+        color var(--duration-fast) var(--ease-smooth),
+        border-color var(--duration-fast) var(--ease-smooth),
+        box-shadow var(--duration-fast) var(--ease-smooth);
+    cursor: pointer;
+    letter-spacing: 0.03em;
+}
+
+.tab:hover:not(.active) {
+    color: var(--text-primary);
+    background: var(--bg-card);
+}
+
+.tab.active {
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border-color: var(--border);
+    box-shadow: var(--shadow);
+}
+
+.tab[data-phase="WORK"].active {
+    color: var(--accent);
+}
+
+.tab[data-phase="SHORT_REST"].active {
+    color: var(--accent-rest);
+}
+
+.tab[data-phase="LONG_REST"].active {
+    color: var(--accent-long);
+}
+
+.emoji {
+    font-size: 1.1rem;
+    line-height: 1;
+}
+
+.label {
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 0.7rem;
+}

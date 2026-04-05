@@ -1,0 +1,114 @@
+.wrapper {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.5rem 0;
+}
+
+.glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 220px;
+    height: 320px;
+    background: radial-gradient(ellipse, var(--phase-glow, rgba(192, 57, 43, 0.15)) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    transition: background 0.6s ease;
+}
+
+.glowPulse {
+    animation: glowBreath 3s ease-in-out infinite;
+}
+
+@keyframes glowBreath {
+
+    0%,
+    100% {
+        opacity: 0.6;
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.12);
+    }
+}
+
+.svg {
+    width: 160px;
+    height: 280px;
+    filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.12));
+    position: relative;
+    z-index: 1;
+}
+
+.sand {
+    transition: d 0.8s ease;
+}
+
+.stream {
+    animation: streamFall 0.4s ease-in-out infinite alternate;
+}
+
+@keyframes streamFall {
+    from {
+        opacity: 0.6;
+        transform: scaleX(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scaleX(1.2);
+    }
+}
+
+.droplet {
+    animation: dropFall 0.6s ease-in infinite;
+}
+
+@keyframes dropFall {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+}
+
+/* ── Time display ──────────────────────────────────────── */
+.timeDisplay {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    position: relative;
+    z-index: 1;
+}
+
+.timeDigits {
+    font-family: var(--font-mono);
+    font-size: clamp(3rem, 10vw, 4.5rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--phase-col1, var(--accent));
+    line-height: 1;
+    transition: color 0.4s ease;
+    /* Subtle text glow */
+    text-shadow: 0 0 40px var(--phase-glow, var(--accent-glow));
+}
+
+.phaseLabel {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: var(--text-secondary);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}

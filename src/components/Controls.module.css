@@ -1,0 +1,111 @@
+.wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+/* ── Play/Pause ──────────────────────────────────────── */
+.playBtn {
+    position: relative;
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow:
+        0 0 0 0 var(--accent-glow),
+        0 4px 20px rgba(192, 57, 43, 0.35);
+    transition:
+        background var(--duration-fast) var(--ease-smooth),
+        transform var(--duration-fast) var(--ease-bounce),
+        box-shadow var(--duration-base) var(--ease-smooth);
+    -webkit-tap-highlight-color: transparent;
+}
+
+.playBtn:hover {
+    transform: scale(1.06);
+    box-shadow:
+        0 0 0 8px var(--accent-glow),
+        0 6px 28px rgba(192, 57, 43, 0.45);
+}
+
+.playBtn:active {
+    transform: scale(0.96);
+}
+
+.playBtn.playing {
+    animation: pulseBorder 2.5s ease-in-out infinite;
+}
+
+@keyframes pulseBorder {
+    0% {
+        box-shadow: 0 0 0 0 var(--accent-glow), 0 4px 20px rgba(192, 57, 43, 0.35);
+    }
+
+    50% {
+        box-shadow: 0 0 0 12px rgba(192, 57, 43, 0), 0 4px 20px rgba(192, 57, 43, 0.35);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 var(--accent-glow), 0 4px 20px rgba(192, 57, 43, 0.35);
+    }
+}
+
+.playBtnInner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+}
+
+/* ── Secondary buttons ───────────────────────────────── */
+.secondary {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    align-items: center;
+}
+
+.secondaryBtn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition:
+        background var(--duration-fast) var(--ease-smooth),
+        color var(--duration-fast) var(--ease-smooth),
+        transform var(--duration-fast) var(--ease-bounce),
+        box-shadow var(--duration-fast) var(--ease-smooth);
+    -webkit-tap-highlight-color: transparent;
+}
+
+.secondaryBtn:hover {
+    background: var(--bg-subtle);
+    color: var(--text-primary);
+    transform: scale(1.08);
+    box-shadow: var(--shadow);
+}
+
+.secondaryBtn:active {
+    transform: scale(0.94);
+}
+
+.soundBtn {
+    font-size: 0.75rem;
+}
+
+.spacer {
+    width: 40px;
+    height: 40px;
+}
